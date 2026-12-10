@@ -24,6 +24,30 @@
           "value": "这个全称结论将寻找最大合格倍数的范围限定在 $n^2$ 的约数之中，并确定全体合格倍数共同满足的整除性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 1 and m = n. It excludes zero through the positivity guards and excludes equality at the divisor-count threshold by using strict order.",
+        "correspondence": {
+          "conclusion": "Each admissible multiple divides the square of the base integer. In particular the maximum of the admissible multiples divides that square.",
+          "correspondence": "The frozen manuscript explicitly adopts the stronger archive proposition. For each positive n, the admissible set contains n and is contained in the finite divisors of n squared, so its maximum gives the OEIS assertion.",
+          "definitions": "The source definition selects the maximum by number of positive divisors. The frozen theorem uses the candidate multiple and the cardinalities of its and the base integer’s divisor sets.",
+          "hypotheses": "The two variables are positive integers, the base divides the candidate and the candidate has strictly fewer than twice as many positive divisors as the base.",
+          "reviewer": "site-review-GNyw4dcoxL0ZpqM0-obs-pPKMblMP14EaRUwQs7xlH4",
+          "scope": "The OEIS source has one conjecture in COMMENTS. The example and divisor-count reference explain the definition. The universal strengthening is documented in the fixed TrureTuring archive.",
+          "source_statement": "A225004 defines the largest admissible multiple in the sequence definition and asserts its divisibility by the square in COMMENTS."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib.NumberTheory.Divisors. The submitted proof candidate directly cites the fixed TrureTuring declaration with the same proposition body.",
+        "domains": "The OEIS sequence begins at n = 1. Both n and m are positive integers, encoded as natural numbers with separate strict positivity guards.",
+        "evidence": {
+          "audit_sha256": "06e8c2ff95b16560b12268508fdd28d7ac3ddf6b45218ada3c2a0f181caaf923",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68b6bbe6e728ae1c578cd36dd7f1ee070bf89c98bad859d15405efd8e49518e1"
+        },
+        "nonvacuity": "For every positive n, the divisor 1 gives a positive divisor count, so the self-multiple n meets the strict bound and makes the admissible set nonempty.",
+        "preparer": "site-publication-a7b5785c819adffcda9dcbabc22b52b9ac34dd5d",
+        "reviewer": "site-review-GNyw4dcoxL0ZpqM0-obs-pPKMblMP14EaRUwQs7xlH4",
+        "source_sha256": "330419fdabfa515719670d1d7b9860dee34b0082938a0d92d6227196ef6000d2",
+        "target_digest": "cb03cfad296ab93fb906477cbe807ac27e36e29f1f95054f585bc58837c8dab3"
+      },
       "source": {
         "authors": [
           "J. Lowell"
@@ -34,7 +58,7 @@
         "revision": "a7b5785c819adffcda9dcbabc22b52b9ac34dd5d",
         "sha256": "330419fdabfa515719670d1d7b9860dee34b0082938a0d92d6227196ef6000d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb03cfad296ab93fb906477cbe807ac27e36e29f1f95054f585bc58837c8dab3"
     }
   }
