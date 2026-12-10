@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150902-5AB3-lowell-a225004-divisor-doubling-multiple-divides-square",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, OEIS A225004 defines $a(n)$ as the largest positive multiple of $n$ having fewer than twice as many positive divisors as $n$. The original conjecture asserts $a(n)\\mid n^2$ for every $n\\ge 1$.\n\nProve the stronger statement used in the TrureTuring archive. For all positive integers $n,m$, if $n\\mid m$ and $\\tau(m)<2\\tau(n)$, then $m\\mid n^2$, where $\\tau(k)$ is the number of positive divisors of $k$.\n\nThis also ensures existence of the maximum defining $a(n)$, since $n$ itself is admissible and every admissible multiple divides $n^2$. In particular it proves the original conjecture.",
+          "title": "Lowell's OEIS A225004 conjecture on divisor counts and square divisibility",
+          "value": "The universal bound confines the search for the largest admissible multiple to divisors of $n^2$ and gives an exact divisibility property for the entire set of admissible multiples."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，OEIS A225004 将 $a(n)$ 定义为 $n$ 的正倍数中正约数个数严格少于 $n$ 的正约数个数两倍的最大数。原文猜想断言，对每个 $n\\ge 1$，均有 $a(n)\\mid n^2$。\n\n证明 TrureTuring 档案采用的加强命题。对任意正整数 $n,m$，若 $n\\mid m$ 且 $\\tau(m)<2\\tau(n)$，则 $m\\mid n^2$，其中 $\\tau(k)$ 表示 $k$ 的正约数个数。\n\n由于 $n$ 本身满足条件，且每个满足条件的倍数均整除 $n^2$，该命题同时保证定义 $a(n)$ 的最大值存在，并直接推出原猜想。",
+          "title": "Lowell 的 OEIS A225004 约数个数与平方整除猜想",
+          "value": "这个全称结论将寻找最大合格倍数的范围限定在 $n^2$ 的约数之中，并确定全体合格倍数共同满足的整除性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. Lowell"
+        ],
+        "locator": "OEIS A225004, sequence definition (NAME), OFFSET 1,2, and COMMENTS. The fixed TrureTuring archive identifies the conjecture in OEIS revision #24 (17 March 2022).",
+        "path": "README.md",
+        "prior_credit": "J. Lowell is credited by OEIS for A225004, entered 23 April 2013. The frozen TrureTuring archive records the conjecture in revision #24 of 17 March 2022. TrureTuring proves the stronger statement for every admissible positive multiple in the fixed declaration D5.S3.Factorization.DivisorDoublingMultipleDividesSquare.result. It implies both existence of the maximum and the original divisibility assertion.",
+        "revision": "a7b5785c819adffcda9dcbabc22b52b9ac34dd5d",
+        "sha256": "330419fdabfa515719670d1d7b9860dee34b0082938a0d92d6227196ef6000d2"
+      },
+      "state": "preparing",
+      "target_digest": "cb03cfad296ab93fb906477cbe807ac27e36e29f1f95054f585bc58837c8dab3"
+    }
+  }
 }
