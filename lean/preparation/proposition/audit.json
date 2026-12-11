@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS OFFSET starts at 1. Lean includes 1 for either variable and excludes 0 from the admissible domain through the corresponding guard.",
+      "clause": "positive-domain",
+      "conclusion": "For each pair in this domain the conclusion under the remaining hypotheses is divisibility of n squared by m.",
+      "definitions": "On natural numbers the condition 0 < k represents the positive integers used for the sequence index and its positive multiples.",
+      "dependencies": "The domain relies on Lean naturals and their usual strict order. The divisor-count interpretation uses Mathlib.NumberTheory.Divisors.",
+      "hypotheses": "The two successive implications preserve the positivity of both n and m before introducing the multiple and divisor-count hypotheses.",
+      "nonvacuity": "For every positive n the choice m = n is positive, is a multiple of n and has fewer divisors than twice its own positive divisor count.",
+      "quantifiers": "The archive formulation and README quantify over every pair of positive integers n and m. Lean binds both variables universally and uses two positivity guards.",
+      "scope_and_credit": "OEIS credits J. Lowell for the indexed sequence. The quantification over every admissible positive m is the TrureTuring archive formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n = 1, the multiple hypothesis admits every positive m and the divisor-count hypothesis selects m = 1. The positivity guards exclude zero multiples.",
+      "clause": "multiple",
+      "conclusion": "The multiple relation is an input hypothesis. The target conclusion places m on the divisor side of the separate relation to the square of n.",
+      "definitions": "In the positive natural-number domain, m is a multiple of n precisely when n divides m, represented by the natural divisibility relation n ∣ m.",
+      "dependencies": "The multiple condition uses ordinary divisibility of natural numbers. Both variables and the comparison of divisor counts are already present in the target.",
+      "hypotheses": "The divisibility implication is oriented from n as divisor to m as multiple and appears alongside the strict bound on the number of divisors of m.",
+      "nonvacuity": "The pair n = 6 and m = 12 satisfies the multiple condition and the strict divisor-count bound. The OEIS worked example lists this admissible multiple.",
+      "quantifiers": "For each positive n, the target ranges over every positive candidate m and imposes the multiple condition inside the universal statement.",
+      "scope_and_credit": "The condition that m is a multiple of n comes from the OEIS sequence definition. TrureTuring makes the candidate m explicit in the strengthened target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is excluded. For n = 2 and m = 8, the counts are 2 and 4 respectively, and 8 fails to divide 4.",
+      "clause": "strict-divisor-count",
+      "conclusion": "Given the strict comparison together with positivity and the multiple condition, the resulting assertion is m dividing n squared.",
+      "definitions": "For a positive natural k, the cardinality of Nat.divisors k counts its positive divisors, which is the function denoted by tau of k in both translations.",
+      "dependencies": "Mathlib.NumberTheory.Divisors supplies the finite divisor sets. Finset cardinality, natural multiplication by 2 and strict order express the bound.",
+      "hypotheses": "The source phrase “fewer than twice” gives a strict inequality with the count of m on the left and twice the count of n on the right.",
+      "nonvacuity": "Every positive n has the divisor 1, so m = n gives a positive count that is strictly smaller than twice itself.",
+      "quantifiers": "The strict comparison is required for each candidate positive multiple of every positive n in the universal target.",
+      "scope_and_credit": "The strict criterion belongs to the OEIS definition and is illustrated by the cutoff at eight in its n = 6 example. The archive retains that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the admissible choice m = 1 divides 1 squared. The OEIS example takes n = 6 and a(6) = 18, which divides 36.",
+      "clause": "square-divisibility",
+      "conclusion": "The admissible set contains n and lies in the finite positive divisor set of n squared. Its maximum exists and satisfies the OEIS divisibility assertion.",
+      "definitions": "The term n ^ 2 is the square of the base n, and m ∣ n ^ 2 means that the candidate m divides that square.",
+      "dependencies": "The fixed upstream result has claim as its type, and the body of claim matches the frozen proposition. The corollary about the maximum uses finiteness of the divisors of a positive square.",
+      "hypotheses": "The conclusion is conditional on positivity of both numbers, divisibility of m by n and a divisor count for m strictly below twice the count for n.",
+      "nonvacuity": "At n = 6, m = 6, 12 and 18 all satisfy the hypotheses, so the square-divisibility conclusion applies to each of the three multiples.",
+      "quantifiers": "Under the previous hypotheses the conclusion holds for every admissible positive m for each positive n. The OEIS sentence refers to their maximum a(n).",
+      "scope_and_credit": "The OEIS COMMENTS records the claim about a(n) under the entry credited to J. Lowell. The stronger all-multiples theorem and its Lean solution are due to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68b6bbe6e728ae1c578cd36dd7f1ee070bf89c98bad859d15405efd8e49518e1",
+  "repository": "lean4human/L4H-20261210-150902-5AB3-lowell-a225004-divisor-doubling-multiple-divides-square",
+  "reviewer_operation": "site-review-GNyw4dcoxL0ZpqM0-obs-pPKMblMP14EaRUwQs7xlH4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A225004 NAME supplies the maximum and the strict divisor-count criterion, OFFSET gives the starting index 1, and COMMENTS states that a(n) always divides n squared. The full entry contains one conjecture. README lines 5–9 retain that conjecture and explicitly require the archive’s stronger universal form. The four clauses cover the two positive variables, multiple direction, strict comparison with the positive divisor counts, and square divisibility. For every positive n, the stronger conclusion places all admissible multiples in the finite divisor set of its square, and n is itself admissible. This gives existence of the maximum and the OEIS assertion about that maximum. README line 17 confirms the positivity, sign convention and strict comparison.",
+  "source_digest": "330419fdabfa515719670d1d7b9860dee34b0082938a0d92d6227196ef6000d2",
+  "target_id": "proposition"
+}
